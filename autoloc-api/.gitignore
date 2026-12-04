@@ -28,8 +28,6 @@ target/
 build/
 !**/src/main/**/build/
 !**/src/test/**/build/
-/autoloc-api.zip
-/autoloc-api/src/main/resources/application.properties
-
+/src/main/resources/application.properties
 ### VS Code ###
 .vscode/
