@@ -27,26 +27,22 @@ public class AgenceController {
     private final IAgenceService agenceService;
 
     // 1. Lister toutes les agences
+
     @Operation(summary = "Lister toutes les agences")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Liste des agences récupérée avec succès"
-    )
+    @ApiResponse(responseCode = "200",
+            description = "Liste des agences récupérée")
     @GetMapping
     public List<Agence> findAll() {
         return agenceService.findAll();
     }
 
     // 2. Consulter une agence
+
     @Operation(summary = "Consulter une agence")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Agence trouvée"
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "Agence introuvable"
-    )
+    @ApiResponse(responseCode = "200",
+            description = "Agence trouvée")
+    @ApiResponse(responseCode = "404",
+            description = "Agence introuvable")
     @GetMapping("/{id}")
     public Agence findById(
             @Parameter(description = "Identifiant de l'agence")
@@ -56,15 +52,12 @@ public class AgenceController {
     }
 
     // 3. Créer une agence
+
     @Operation(summary = "Créer une nouvelle agence")
-    @ApiResponse(
-            responseCode = "201",
-            description = "Agence créée avec succès"
-    )
-    @ApiResponse(
-            responseCode = "400",
-            description = "Données de l'agence invalides"
-    )
+    @ApiResponse(responseCode = "201",
+            description = "Agence créée avec succès")
+    @ApiResponse(responseCode = "400",
+            description = "Données de l'agence invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Agence create(@RequestBody Agence agence) {
@@ -72,19 +65,14 @@ public class AgenceController {
     }
 
     // 4. Modifier une agence
-    @Operation(summary = "Modifier une agence existante")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Agence modifiée avec succès"
-    )
-    @ApiResponse(
-            responseCode = "400",
-            description = "Données de l'agence invalides"
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "Agence introuvable"
-    )
+
+    @Operation(summary = "Modifier une agence")
+    @ApiResponse(responseCode = "200",
+            description = "Agence modifiée avec succès")
+    @ApiResponse(responseCode = "400",
+            description = "Données de l'agence invalides")
+    @ApiResponse(responseCode = "404",
+            description = "Agence introuvable")
     @PutMapping("/{id}")
     public Agence update(
             @Parameter(description = "Identifiant de l'agence")
@@ -95,15 +83,12 @@ public class AgenceController {
     }
 
     // 5. Supprimer une agence
+
     @Operation(summary = "Supprimer une agence")
-    @ApiResponse(
-            responseCode = "204",
-            description = "Agence supprimée avec succès"
-    )
-    @ApiResponse(
-            responseCode = "404",
-            description = "Agence introuvable"
-    )
+    @ApiResponse(responseCode = "204",
+            description = "Agence supprimée avec succès")
+    @ApiResponse(responseCode = "404",
+            description = "Agence introuvable")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(
@@ -111,5 +96,46 @@ public class AgenceController {
             @PathVariable Long id) {
 
         agenceService.deleteById(id);
+    }
+
+    // Atelier 8 : Affecter un employé à une agence
+
+    @Operation(summary = "Affecter un employé à une agence")
+    @ApiResponse(responseCode = "204",
+            description = "Employé affecté avec succès")
+    @ApiResponse(responseCode = "400",
+            description = "Employé déjà affecté")
+    @ApiResponse(responseCode = "404",
+            description = "Agence ou employé introuvable")
+    @PostMapping("/{agenceId}/employes/{employeId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void affecterEmploye(
+            @Parameter(description = "Identifiant de l'agence")
+            @PathVariable Long agenceId,
+            @Parameter(description = "Identifiant de l'employé")
+            @PathVariable Long employeId) {
+
+        agenceService.affecterEmploye(agenceId, employeId);
+    }
+
+    // Atelier 8 : Désaffecter un employé
+
+    @Operation(summary = "Désaffecter un employé d'une agence")
+    @ApiResponse(responseCode = "204",
+            description = "Employé désaffecté avec succès")
+    @ApiResponse(responseCode = "400",
+            description = "Employé non affecté à cette agence")
+    @ApiResponse(responseCode = "404",
+            description = "Agence ou employé introuvable")
+    @DeleteMapping("/{agenceId}/employes/{employeId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void desaffecterEmploye(
+            @Parameter(description = "Identifiant de l'agence")
+            @PathVariable Long agenceId,
+            @Parameter(description = "Identifiant de l'employé")
+            @PathVariable Long employeId) {
+
+        agenceService.desaffecterEmploye(agenceId, employeId);
+        agenceService.desaffecterEmploye(agenceId, employeId);
     }
 }

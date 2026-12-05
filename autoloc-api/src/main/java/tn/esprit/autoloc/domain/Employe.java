@@ -1,10 +1,12 @@
 
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Table(name = "employe")
 @Getter
 @Setter
@@ -24,6 +26,11 @@ public class Employe {
     RoleEmploye role;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties({
+            "employes",
+            "vehicules",
+            "hibernateLazyInitializer",
+            "handler"
+    })
     private Agence agence;
-
 }

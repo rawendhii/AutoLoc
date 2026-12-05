@@ -1,6 +1,8 @@
 
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -12,6 +14,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 @Entity
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Table(name = "vehicule")
 @Getter
 @Setter
@@ -45,11 +48,11 @@ public class Vehicule {
     @Column(nullable = false, length = 20)
     StatutVehicule statut;
 
-    // 1. Plusieurs véhicules appartiennent à une agence
+    // Plusieurs véhicules appartiennent à une agence
     @ManyToOne(fetch = FetchType.LAZY)
     Agence agence;
 
-    // 2. Plusieurs véhicules peuvent partager plusieurs équipements
+    // Relation ManyToMany avec Equipement
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "vehicule_equipement",
@@ -59,12 +62,35 @@ public class Vehicule {
     @Builder.Default
     Set<Equipement> equipements = new HashSet<>();
 
-    // 3. Un véhicule peut avoir plusieurs maintenances
+    // Un véhicule peut avoir plusieurs maintenances
     @OneToMany(
             mappedBy = "vehicule",
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY
     )
     @Builder.Default
+    @JsonIgnore
     List<Maintenance> maintenances = new ArrayList<>();
+
+    // Affecter un équipement au véhicule
+    public void addEquipement(Equipement equipement) {
+
+        if (!equipements.add(equipement)) {
+            throw new IllegalArgumentException(
+                    "Cet équipement est déjà affecté à ce véhicule");
+        }
+
+        equipement.getVehicules().add(this);
+    }
+
+    // Désaffecter un équipement du véhicule
+    public void removeEquipement(Equipement equipement) {
+
+        if (!equipements.remove(equipement)) {
+            throw new IllegalArgumentException(
+                    "Cet équipement n'est pas affecté à ce véhicule");
+        }
+
+        equipement.getVehicules().remove(this);
+    }
 }

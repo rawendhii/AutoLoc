@@ -11,7 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.service.IReservationService;
+import tn.esprit.autoloc.service.IContratService;
 
 import java.util.List;
 
@@ -25,8 +27,10 @@ import java.util.List;
 public class ReservationController {
 
     private final IReservationService reservationService;
+    private final IContratService contratService;
 
     // 1. Lister toutes les réservations
+
     @Operation(summary = "Lister toutes les réservations")
     @ApiResponse(responseCode = "200",
             description = "Liste des réservations récupérée")
@@ -36,6 +40,7 @@ public class ReservationController {
     }
 
     // 2. Consulter une réservation
+
     @Operation(summary = "Consulter une réservation")
     @ApiResponse(responseCode = "200",
             description = "Réservation trouvée")
@@ -50,6 +55,7 @@ public class ReservationController {
     }
 
     // 3. Créer une réservation
+
     @Operation(summary = "Créer une nouvelle réservation")
     @ApiResponse(responseCode = "201",
             description = "Réservation créée avec succès")
@@ -57,12 +63,15 @@ public class ReservationController {
             description = "Données de la réservation invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Reservation create(@RequestBody Reservation reservation) {
+    public Reservation create(
+            @RequestBody Reservation reservation) {
+
         return reservationService.create(reservation);
     }
 
     // 4. Modifier une réservation
-    @Operation(summary = "Modifier une réservation existante")
+
+    @Operation(summary = "Modifier une réservation")
     @ApiResponse(responseCode = "200",
             description = "Réservation modifiée avec succès")
     @ApiResponse(responseCode = "400",
@@ -79,6 +88,7 @@ public class ReservationController {
     }
 
     // 5. Supprimer une réservation
+
     @Operation(summary = "Supprimer une réservation")
     @ApiResponse(responseCode = "204",
             description = "Réservation supprimée avec succès")
@@ -91,5 +101,27 @@ public class ReservationController {
             @PathVariable Long id) {
 
         reservationService.deleteById(id);
+    }
+
+    // Atelier 8 : Créer le contrat d'une réservation
+
+    @Operation(
+            summary = "Créer le contrat d'une réservation",
+            description = "Créer un contrat avec ses paiements en cascade"
+    )
+    @ApiResponse(responseCode = "201",
+            description = "Contrat créé avec succès")
+    @ApiResponse(responseCode = "400",
+            description = "Contrat déjà existant ou données invalides")
+    @ApiResponse(responseCode = "404",
+            description = "Réservation introuvable")
+    @PostMapping("/{id}/contrat")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Contrat creerContrat(
+            @Parameter(description = "Identifiant de la réservation")
+            @PathVariable Long id,
+            @RequestBody Contrat contrat) {
+
+        return contratService.creerContrat(id, contrat);
     }
 }

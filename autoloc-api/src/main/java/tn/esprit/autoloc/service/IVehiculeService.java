@@ -15,4 +15,10 @@ public interface IVehiculeService {
     Vehicule update(Long id, Vehicule vehicule);
 
     void deleteById(Long id);
+
+    // Atelier 8
+
+    void affecterEquipement(Long vehiculeId, Long equipementId);
+
+    void desaffecterEquipement(Long vehiculeId, Long equipementId);
 }

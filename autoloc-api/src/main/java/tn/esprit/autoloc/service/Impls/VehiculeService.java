@@ -3,9 +3,13 @@ package tn.esprit.autoloc.service.Impls;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
+import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.service.IVehiculeService;
 
 import java.util.List;
@@ -15,8 +19,10 @@ import java.util.List;
 public class VehiculeService implements IVehiculeService {
 
     private final IVehiculeRepository vehiculeRepository;
+    private final IEquipementRepository equipementRepository;
 
     @Override
+    @Transactional
     public Vehicule create(Vehicule vehicule) {
 
         if (vehicule.getIdVehicule() != null) {
@@ -30,6 +36,7 @@ public class VehiculeService implements IVehiculeService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Vehicule findById(Long id) {
 
         return vehiculeRepository.findById(id)
@@ -38,11 +45,13 @@ public class VehiculeService implements IVehiculeService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Vehicule> findAll() {
         return vehiculeRepository.findAll();
     }
 
     @Override
+    @Transactional
     public Vehicule update(Long id, Vehicule vehicule) {
 
         Vehicule existant = findById(id);
@@ -60,6 +69,7 @@ public class VehiculeService implements IVehiculeService {
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
 
         if (!vehiculeRepository.existsById(id)) {
@@ -68,6 +78,44 @@ public class VehiculeService implements IVehiculeService {
 
         vehiculeRepository.deleteById(id);
     }
+
+    // Atelier 8 : Affectation d'un équipement
+
+    @Override
+    @Transactional
+    public void affecterEquipement(
+            Long vehiculeId, Long equipementId) {
+
+        Vehicule vehicule = findById(vehiculeId);
+
+        Equipement equipement = equipementRepository
+                .findById(equipementId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Equipement", equipementId));
+
+        vehicule.addEquipement(equipement);
+    }
+
+    // Atelier 8 : Désaffectation d'un équipement
+
+    @Override
+    @Transactional
+    public void desaffecterEquipement(
+            Long vehiculeId, Long equipementId) {
+
+        Vehicule vehicule = findById(vehiculeId);
+
+        Equipement equipement = equipementRepository
+                .findById(equipementId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Equipement", equipementId));
+
+        vehicule.removeEquipement(equipement);
+    }
+
+    // Validation métier
 
     private void verifierVehicule(Vehicule vehicule) {
 

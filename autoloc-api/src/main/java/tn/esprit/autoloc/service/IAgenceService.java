@@ -15,4 +15,10 @@ public interface IAgenceService {
     Agence update(Long id, Agence agence);
 
     void deleteById(Long id);
+
+    // Atelier 8
+
+    void affecterEmploye(Long agenceId, Long employeId);
+
+    void desaffecterEmploye(Long agenceId, Long employeId);
 }
