@@ -60,4 +60,21 @@ public class Agence {
 
         employe.setAgence(null);
     }
+
+    public void addVehicule(Vehicule vehicule) {
+
+        if (!vehicules.contains(vehicule)) {
+            vehicules.add(vehicule);
+        }
+
+        vehicule.setAgence(this);
+    }
+
+    public void removeVehicule(Vehicule vehicule) {
+
+        if (vehicules.remove(vehicule)) {
+            vehicule.setAgence(null);
+        }
+    }
+
 }

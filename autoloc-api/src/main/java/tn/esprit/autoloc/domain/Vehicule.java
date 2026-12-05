@@ -49,10 +49,12 @@ public class Vehicule {
     StatutVehicule statut;
 
     // Plusieurs véhicules appartiennent à une agence
+
     @ManyToOne(fetch = FetchType.LAZY)
     Agence agence;
 
     // Relation ManyToMany avec Equipement
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "vehicule_equipement",
@@ -63,6 +65,7 @@ public class Vehicule {
     Set<Equipement> equipements = new HashSet<>();
 
     // Un véhicule peut avoir plusieurs maintenances
+
     @OneToMany(
             mappedBy = "vehicule",
             cascade = CascadeType.PERSIST,
@@ -72,7 +75,18 @@ public class Vehicule {
     @JsonIgnore
     List<Maintenance> maintenances = new ArrayList<>();
 
+    // Atelier 9 : Relation avec Reservation
+
+    @OneToMany(
+            mappedBy = "vehicule",
+            fetch = FetchType.LAZY
+    )
+    @Builder.Default
+    @JsonIgnore
+    List<Reservation> reservations = new ArrayList<>();
+
     // Affecter un équipement au véhicule
+
     public void addEquipement(Equipement equipement) {
 
         if (!equipements.add(equipement)) {
@@ -84,6 +98,7 @@ public class Vehicule {
     }
 
     // Désaffecter un équipement du véhicule
+
     public void removeEquipement(Equipement equipement) {
 
         if (!equipements.remove(equipement)) {
